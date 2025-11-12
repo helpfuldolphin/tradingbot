@@ -6,20 +6,21 @@ Deterministic research and execution scaffold for systematic trading. This repos
 
 ## Quickstart
 
-```powershell
-# clone the repository first, then inside the repo root
-py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -r requirements.txt -r requirements-dev.txt
-pre-commit install
+**Windows (PowerShell)**
 
-# bootstrap local services and database schema
+```powershell
+git clone <repo-url> tradingbot
+Set-Location tradingbot
 scripts\bootstrap.ps1
 mvb init-db
-
-# run the daily orchestration (prints proposed tickets JSON)
 mvb daily-run
+```
+
+## Docker Quickstart
+
+```powershell
+Set-Location docker
+docker compose --profile pgadmin up --build
 ```
 
 ## Project Layout
@@ -38,6 +39,18 @@ mvb daily-run
 - Prefer tests-first and automation over manual steps
 - Keep developer ergonomics friendly for Windows-first setups
 - Log richly, fail loudly, and surface telemetry for learning loops
+
+## Troubleshooting
+
+- PowerShell here-strings require the opening token (`@'`) or (`@"`) to appear at the end of the line with no trailing characters; the closing token must be on its own line.
+- When invoking `Set-Content` with double quotes inside a loop, prefer single-quoted here-strings or escape the inner quotes.
+- If `mvb` is missing after bootstrapping, re-run `scripts\bootstrap.ps1` to ensure the editable install succeeded.
+
+## Contributing
+
+- Fork and clone the repository, then run `scripts\bootstrap.ps1` before developing.
+- Use feature branches and keep commits focused; run `pre-commit run --all-files` prior to pushing.
+- Add or update pytest suites in `tradingbot/tests/` alongside code changes, ensuring deterministic behaviour.
 
 ## Next Steps
 

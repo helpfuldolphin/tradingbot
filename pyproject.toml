@@ -1,0 +1,58 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tradingbot"
+version = "0.1.0"
+description = "Deterministic trading bot research and execution scaffold."
+readme = "README.md"
+requires-python = "==3.11.*"
+license = { text = "MIT" }
+authors = [
+  { name = "Trading Bot Team" }
+]
+keywords = ["trading", "backtesting", "quantitative"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3.11",
+  "Topic :: Office/Business :: Financial",
+  "License :: OSI Approved :: MIT License"
+]
+dependencies = []
+
+[project.scripts]
+mvb = "tradingbot.cli.main:cli"
+
+[tool.black]
+line-length = 88
+target-version = ["py311"]
+
+[tool.isort]
+profile = "black"
+line_length = 88
+known_first_party = ["tradingbot"]
+src_paths = ["tradingbot"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+src = ["tradingbot", "tradingbot/tests"]
+extend-select = ["I"]
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+addopts = "-ra -q --cov=tradingbot"
+testpaths = ["tradingbot/tests"]
+
+[tool.coverage.run]
+branch = true
+source = ["tradingbot"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unused_configs = true
+ignore_missing_imports = true
+

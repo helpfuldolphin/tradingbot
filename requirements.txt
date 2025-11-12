@@ -1,0 +1,15 @@
+pydantic
+requests
+pandas
+numpy
+scipy
+yfinance
+sqlalchemy
+psycopg2-binary
+textblob
+scikit-learn
+ta
+click
+rich
+loguru
+python-dotenv

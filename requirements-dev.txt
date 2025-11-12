@@ -1,0 +1,10 @@
+pytest
+pytest-cov
+pre-commit
+black
+isort
+ruff
+mypy
+types-requests
+types-PyYAML
+alembic

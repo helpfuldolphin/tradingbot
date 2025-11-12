@@ -3,17 +3,7 @@ from __future__ import annotations
 from datetime import date, datetime
 from typing import Any, Dict, Optional
 
-from sqlalchemy import (
-    Boolean,
-    Date,
-    DateTime,
-    ForeignKey,
-    Integer,
-    Numeric,
-    String,
-    Text,
-    JSON,
-)
+from sqlalchemy import Boolean, Date, DateTime, ForeignKey, Integer, Numeric, String, Text, JSON
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
@@ -50,7 +40,9 @@ class FilingNLP(Base):
     headline: Mapped[Optional[str]] = mapped_column(String, nullable=True)
     sentiment_score: Mapped[Optional[float]] = mapped_column(Numeric, nullable=True)
     summary: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
-    metadata: Mapped[Dict[str, Any]] = mapped_column(JSONType, default=dict)
+    metadata_json: Mapped[Dict[str, Any]] = mapped_column(
+        "metadata", JSONType, default=dict
+    )
     created_at: Mapped[datetime] = mapped_column(
         DateTime, nullable=False, default=datetime.utcnow
     )
